@@ -137,7 +137,7 @@ stderr. Common errors the agent should expect:
 | `neetoengage feature-requests create --title <t> --description <d> --customer-email <e> --customer-name <n> --note <note>` | Create a feature request. The customer becomes its first voter and the note is a private team note. |
 | `neetoengage feature-requests add-voter <id> --customer-email <e> --customer-name <n> --note <note>` | Add a customer as a voter on an existing request and attach a private note. |
 | `neetoengage feature-requests voters <id>` | List who voted for a request. |
-| `neetoengage feature-requests move <id> --track-id <track-id>` | Move a request to another track (board column). Add `--notify-all-voters` to email voters, `--message <html>` to replace the default "now live" email, `--changelog-id <id>` to attach a changelog. |
+| `neetoengage feature-requests move <id> --track-id <track-id>` | Move a request to another track (board column). Add `--notify-all-voters` to email every voter who has not unsubscribed and post the same text as a public comment, `--message <html>` to replace the default "now live" text (without `--notify-all-voters` nobody receives it), `--changelog-id <id>` to attach a changelog in place of the one attached before, which is not deleted. |
 | `neetoengage feature-requests comment <id> --content <text>` | Post a public comment. Add `--notify-all-voters` to email it to every voter. |
 | `neetoengage votes list --email <email>` | List the requests a customer voted for, with admin links. |
 | `neetoengage tracks list` | List the tracks (board columns) and their IDs. |
@@ -162,7 +162,9 @@ stderr. Common errors the agent should expect:
 
 To tell voters a feature shipped, run `tracks list` to find the done track, then
 `feature-requests move <id> --track-id <done-track-id> --notify-all-voters`, with
-`--changelog-id` from `changelogs list` when there is a changelog.
+`--changelog-id` from `changelogs list` when there is a changelog. This emails
+the voters and puts the message on the public roadmap as a comment, so keep
+customer details out of `--message`.
 
 `settings update` takes either flag or both, and needs at least one. It prints
 the product name and website URL after the change. The public NeetoEngage

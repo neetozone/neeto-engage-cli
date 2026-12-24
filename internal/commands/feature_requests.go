@@ -203,9 +203,9 @@ func init() {
 	addPaginationFlags(featureRequestsVotersCmd)
 
 	featureRequestsMoveCmd.Flags().String("track-id", "", "ID of the track to move the feature request to")
-	featureRequestsMoveCmd.Flags().Bool("notify-all-voters", false, "Email the status update to every voter")
-	featureRequestsMoveCmd.Flags().String("message", "", "HTML body of the status update email. Defaults to the \"now live\" announcement.")
-	featureRequestsMoveCmd.Flags().String("changelog-id", "", "ID of a changelog to attach to the feature request")
+	featureRequestsMoveCmd.Flags().Bool("notify-all-voters", false, "Email the message to every voter who has not unsubscribed, and post it as a public comment")
+	featureRequestsMoveCmd.Flags().String("message", "", "HTML body of the email and the public comment. Defaults to the \"now live\" announcement. Without --notify-all-voters nobody receives it")
+	featureRequestsMoveCmd.Flags().String("changelog-id", "", "ID of a changelog to attach to the feature request. Replaces the one attached before, which is not deleted")
 	_ = featureRequestsMoveCmd.MarkFlagRequired("track-id")
 
 	featureRequestsCommentCmd.Flags().String("content", "", "Text of the comment. Shown publicly.")
